@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D2 Clicks Commission Portal</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<header>
+    <h1>D2 Clicks MV - Event Recording</h1>
+    <nav style="text-align:center; margin-top: 10px;">
+        <a href="{{ url_for('dashboard') }}" style="text-decoration:none; color:#27ae60; font-weight:bold; margin-right:20px;">Go to Dashboard</a>
+    </nav>
+</header>
+
+<main>
+    <form method="POST" onsubmit="return handleSubmit();">
+        <label>Event Name:</label>
+        <input type="text" name="event_name" placeholder="Enter event name" required>
+
+        <label>Date:</label>
+        <input type="date" name="date" required>
+
+        <label>Total Profit (MVR):</label>
+        <input type="number" name="total_profit" step="0.01" placeholder="Enter total profit" required>
+
+        <label>Who Worked:</label>
+        <div class="checkboxes">
+            {% for member in team %}
+                <label><input type="checkbox" name="attendees" value="{{ member }}">{{ member }}</label>
+            {% endfor %}
+        </div>
+
+        <button type="submit" id="recordBtn">Record Event</button>
+    </form>
+</main>
+</body>
+</html>
+<script>
+function handleSubmit() {
+    // First confirmation
+    const confirmed = confirm(
+        "⚠️ Confirm Event Submission\n\n" +
+        "This will:\n" +
+        "• Save the event\n" +
+        "• Update commissions\n" +
+        "• Send emails to ALL team members\n\n" +
+        "Do you want to continue?"
+    );
+
+    if (!confirmed) {
+        return false;
+    }
+
+    // Disable button & show loading
+    const btn = document.getElementById("recordBtn");
+    btn.disabled = true;
+    btn.innerText = "Processing… Sending emails..";
+
+    return true; // allow form submission
+}
+</script>

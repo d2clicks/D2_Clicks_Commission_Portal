@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+<header>
+    <h1>D2 Clicks MV - Team Dashboard</h1>
+    <nav style="text-align:center; margin-top: 10px;">
+        <a href="{{ url_for('index') }}" style="text-decoration:none; color:#27ae60; font-weight:bold; margin-right:20px;">Record Event</a>
+    </nav>
+</header>
+
+<!-- Monthly Summary -->
+<div class="dashboard-summary">
+    <p>Total Team Commission: <strong>{{ total_team_commission }} MVR</strong></p>
+    <p>Business Savings: <strong>{{ total_business_saving }} MVR</strong></p>
+</div>
+
+<main>
+    <div class="team-cards">
+        {% for name, commission in members %}
+        <div class="card">
+            <h2>{{ name }}</h2>
+            <p>Monthly Commission:</p>
+            <p><strong>{{ commission }} MVR</strong></p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Reset Button -->
+<div class="reset-container">
+    <form action="{{ url_for('reset') }}" method="POST" onsubmit="return confirmReset();">
+    <button type="submit">Reset Monthly Commissions</button>
+</form>
+</div>
+</main>
+</body>
+</html>
+<script>
+function confirmReset() {
+    return confirm(
+        "⚠️ Are you sure?\n\nThis will reset ALL monthly commissions to 0.\nThis action cannot be undone."
+    );
+}
+</script>

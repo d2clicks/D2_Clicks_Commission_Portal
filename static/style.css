@@ -1,0 +1,245 @@
+body {
+    font-family: "Helvetica Neue", sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+form {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 400px;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+}
+
+input[type="text"], input[type="date"], input[type="number"] {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.checkboxes label {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+button {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #27ae60;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 0.5rem 1.5rem; /* smaller than before */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    display: inline-block;
+    margin: 1rem auto 2rem auto; /* centers below cards */
+}
+
+form button:hover {
+    background-color: #c0392b;
+}
+
+/* Dashboard Cards */
+.team-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem;
+}
+
+.card {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    min-width: 180px;
+}
+
+.card h2 {
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+.card p {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+}
+.dashboard-page .reset-container {
+    display: flex;
+    justify-content: center; /* center button horizontally */
+    margin-top: 30px;
+}
+
+.dashboard-page .reset-container form {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    width: auto;
+}
+
+.dashboard-page .reset-container button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    display: inline-block;
+}
+
+.dashboard-page .reset-container button:hover {
+    background-color: #c0392b;
+}
+/* Dashboard-specific layout */
+.dashboard-page main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+/* Dashboard Cards Modern Style */
+.dashboard-page .team-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.9rem; /* space between cards */
+    margin: 2rem auto;
+}
+
+/* Dashboard Cards with gradient */
+.dashboard-page .card {
+    background: linear-gradient(135deg, #001866, #540a85); /* gradient from purple to blue */
+    color: white; /* text color for contrast */
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    min-width: 180px;
+    max-width: 220px;
+    flex: 1 1 200px; /* responsive */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover effect */
+.dashboard-page .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Card text */
+.dashboard-page .card h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+.dashboard-page .card p {
+    margin: 0.rem 0;
+}
+/* Dashboard header logo */
+.dashboard-page header {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dashboard-page header img.dashboard-logo {
+    height: 50px;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-page header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: "Helvetica Neue", sans-serif;
+}
+.dashboard-page body, .dashboard-page {
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+}
+/* Modern dashboard-style Reset button */
+.dashboard-page .reset-container button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 0.5rem 1.8rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* subtle shadow */
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+/* Hover effect: lift and shadow */
+.dashboard-page .reset-container button:hover {
+    background-color: #c0392b;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Dashboard summary styling */
+/* Dashboard summary box styling */
+.dashboard-page .dashboard-summary {
+    background: #ffffff;          /* white background */
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;
+    width: 90%;                   /* responsive width */
+    max-width: 500px;             /* max width */
+    margin: 2rem auto 2rem auto;  /* centers horizontally, 2rem top/bottom spacing */
+}
+
+.dashboard-page .dashboard-summary p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.dashboard-page .dashboard-summary p strong {
+    font-size: 1.1rem;
+    color: #2c3e50; /* dark accent */
+}
